@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Admin Analytics</title>
+    <link rel="stylesheet" href="/static/admin/styles.css" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__title">Analytics</div>
+        <div class="brand__subtitle">Owner / Admin</div>
+      </div>
+      <div class="right">
+        <div class="status" id="sessionStatus">Checking…</div>
+        <button class="btn btn--blue btn--lg" id="openLoginBtn" type="button">SIGN IN</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="cards">
+        <div class="card metric metric--green">
+          <div class="metric__label">Total Revenue (Today)</div>
+          <div class="metric__value" id="mRevenueToday">—</div>
+          <div class="metric__sub" id="mRevenueWeek">—</div>
+        </div>
+        <div class="card metric">
+          <div class="metric__label">Orders Today</div>
+          <div class="metric__value" id="mOrdersToday">—</div>
+          <div class="metric__sub" id="mGrowth">—</div>
+        </div>
+        <div class="card metric">
+          <div class="metric__label">Average Order Value</div>
+          <div class="metric__value" id="mAovToday">—</div>
+          <div class="metric__sub">Based on paid orders today</div>
+        </div>
+        <div class="card metric metric--yellow">
+          <div class="metric__label">Pending Payments</div>
+          <div class="metric__value" id="mPendingPayments">—</div>
+          <div class="metric__sub" id="mPendingCount">—</div>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div class="sectionTitle">
+            <div>Smart Insights</div>
+            <button class="btn btn--blue" id="refreshBtn" type="button">Refresh</button>
+          </div>
+          <div class="insights" id="insights"></div>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">Payment Methods</div>
+          <canvas id="chartPayments" height="240"></canvas>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div class="sectionTitle">Sales by Hour (Last 14 days)</div>
+          <canvas id="chartHour" height="240"></canvas>
+        </div>
+        <div class="card">
+          <div class="sectionTitle">Top Items (Last 30 days)</div>
+          <canvas id="chartTop" height="240"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sectionTitle">
+          <div>Recent Orders (LIVE)</div>
+          <div class="muted" id="wsStatus">—</div>
+        </div>
+        <div class="tableWrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrders"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </main>
+
+    <dialog class="dialog" id="loginDialog">
+      <form class="dialog__card" id="loginForm" method="dialog">
+        <div class="dialog__header">
+          <div class="dialog__title">Admin sign in</div>
+          <button class="iconBtn" id="closeLoginBtn" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div class="dialog__body">
+          <label class="field">
+            <div class="field__label">Email</div>
+            <input class="input" id="emailInput" type="email" autocomplete="username" required />
+          </label>
+
+          <label class="field">
+            <div class="field__label">Password</div>
+            <input class="input" id="passwordInput" type="password" autocomplete="current-password" required />
+          </label>
+
+          <div class="field">
+            <div class="field__label">Access token (optional)</div>
+            <textarea class="input input--textarea" id="tokenInput" rows="3" placeholder="Paste JWT…"></textarea>
+            <div class="field__hint">Token stored locally in this browser.</div>
+          </div>
+        </div>
+
+        <div class="dialog__actions">
+          <button class="btn btn--blue btn--lg" id="saveTokenBtn" type="button">Use Token</button>
+          <button class="btn btn--blue btn--lg" id="loginBtn" type="submit">Login</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/static/admin/app.js"></script>
+  </body>
+</html>
+
